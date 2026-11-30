@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} | Journal{% endblock %}
+
+{% block content %}
+<article class="content-card post-detail">
+    <p class="post-meta">{{ post.created_at|date:"F j, Y" }} · {{ post.author.username }}</p>
+    <h1>{{ post.title }}</h1>
+    {% if post.cover_image %}
+        <img src="{{ post.cover_image.url }}" alt="Cover for {{ post.title }}" class="detail-cover">
+    {% endif %}
+    <div class="post-body">{{ post.body|linebreaks }}</div>
+    {% if user == post.author or user.is_staff %}
+        <a class="button" href="{% url 'post_edit' post.slug %}">Edit entry</a>
+    {% endif %}
+</article>
+{% endblock %}

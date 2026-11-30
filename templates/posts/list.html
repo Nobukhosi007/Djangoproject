@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Journal | Django Course{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">The journal</p>
+    <h1>Notes, ideas, and stories</h1>
+    <p>Browse the latest entries or search by a word or phrase.</p>
+    <form class="search-form" method="get" action="{% url 'home' %}">
+        <label class="sr-only" for="journal-search">Search entries</label>
+        <input id="journal-search" type="search" name="q" value="{{ query }}" placeholder="Search entries">
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section class="post-grid" aria-label="Journal entries">
+    {% for post in posts %}
+        <article class="post-card">
+            {% if post.cover_image %}
+                <a href="{% url 'post_detail' post.slug %}">
+                    <img src="{{ post.cover_image.url }}" alt="" class="post-cover">
+                </a>
+            {% endif %}
+            <p class="post-meta">{{ post.created_at|date:"F j, Y" }} · {{ post.author.username }}</p>
+            <h2><a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></h2>
+            <p>{{ post.body|truncatewords:28 }}</p>
+            <a class="text-link" href="{% url 'post_detail' post.slug %}">Read entry</a>
+        </article>
+    {% empty %}
+        <p class="empty-state">No entries found. Try another search or add the first entry.</p>
+    {% endfor %}
+</section>
+{% endblock %}
